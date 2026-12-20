@@ -1,0 +1,6 @@
+{
+  "battle_track": {
+    "subtitle": "sound.breakbattle.battle_track",
+    "sounds": [{ "name": "breakbattle:battle_track", "stream": true }]
+  }
+}

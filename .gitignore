@@ -1,3 +1,10 @@
+# Gradle / Forge
+.gradle/
+build/
+run/
+run-data/
+mcmodsrepo/
+
 # Compiled class file
 *.class
 

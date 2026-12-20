@@ -1,0 +1,10 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.malorianxd.breakbattle.client.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "breakbattle.refmap.json",
+  "mixins": ["LivingEntityDanceMixin"],
+  "client": ["HumanoidModelMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
