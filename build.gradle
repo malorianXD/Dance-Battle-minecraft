@@ -5,7 +5,7 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '5.1.+', changing: true
+        classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '[5.1,6.0)', changing: true
         // MixinGradle (required for the HumanoidModelMixin dance animations)
         classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
     }
@@ -45,11 +45,6 @@ minecraft {
     // In most cases, it is not necessary to enable.
     // enableEclipsePrepareRuns = true
     // enableIdeaPrepareRuns = true
-
-    // This property allows configuring Gradle's ProcessResources task(s) to run on IDE output locations before launching the game.
-    // It is REQUIRED to be set to true for this template to function.
-    // See https://docs.gradle.org/current/dsl/org.gradle.language.jvm.tasks.ProcessResources.html
-    copyIdeResources = true
 
     // When true, this property will add the folder name of all declared run configurations to generated IDE run configurations.
     // The folder name can be set on a run configuration using the "folderName" property.
@@ -129,6 +124,7 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 // MixinGradle: generates the refmap and wires it into the compile task outputs.
 mixin {
     add sourceSets.main, "breakbattle.refmap.json"
+    config "breakbattle.mixins.json"
 }
 
 repositories {
@@ -148,7 +144,7 @@ dependencies {
     // The "userdev" classifier will be requested and setup by ForgeGradle.
     // If the group id is "net.minecraft" and the artifact id is one of ["client", "server", "joined"],
     // then special handling is done to allow a setup of a vanilla dependency without the use of an external repository.
-    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    minecraft 'net.minecraftforge:forge:1.19.2-43.4.0'
 
     // Mixin annotation processor (generates breakbattle.refmap.json at compile time)
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
@@ -156,7 +152,7 @@ dependencies {
 
 // This block of code expands all declared replace properties in the specified resource targets.
 // A missing property will result in an error. Properties are expanded using ${} Groovy notation.
-// When "copyIdeResources" is enabled, this will also run before the game launches in IDE environments.
+// Resources and metadata are processed for normal builds and IDE runs.
 // See https://docs.gradle.org/current/dsl/org.gradle.language.jvm.tasks.ProcessResources.html
 tasks.named('processResources', ProcessResources).configure {
     var replaceProperties = [
